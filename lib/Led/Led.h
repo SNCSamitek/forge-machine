@@ -9,12 +9,14 @@ enum FlagTypes{
 
 class Led{
 private:
-    static constexpr int data_pin = 6;
-    static constexpr int num_of_leds = 5;
-    CRGB leds[num_of_leds];
+    static constexpr int MAX_NUM_LEDS = 10;
+    int num_leds;
+    CRGB leds[MAX_NUM_LEDS];
 public:
-    Led();
-    void init();
-    void set(const bool*);
+    Led(int num_leds);
+    int init();
+    void set(int led_index, CRGB color);
+    void setAll(CRGB color);
     void show();
+    void blink(CRGB color, int time);
 };

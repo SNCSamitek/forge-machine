@@ -12,3 +12,4 @@ enum { shoulderAngle, elbowAngle };
 
 const int SERVO_FREQ = 50;
 const int NUM_OF_SERVOS = 2;
+const int LED_PIN_NUMBER = 5;

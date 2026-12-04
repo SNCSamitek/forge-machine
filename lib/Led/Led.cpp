@@ -1,21 +1,32 @@
 #include "Led.h"
+#include "constants.h"
 
-Led::Led(){}
+Led::Led(int num_leds) : num_leds(num_leds) {}
 
-void Led::init(){
-    FastLED.addLeds<WS2811, data_pin, RGB>(leds, num_of_leds);
+int Led::init() {
+    if (this->num_leds < 0 || this->num_leds > Led::MAX_NUM_LEDS) {
+        return -1;
+    }
+    FastLED.setBrightness(255);
+    FastLED.addLeds<WS2811, LED_PIN_NUMBER, RGB>(this->leds, this->num_leds);
+    return 0;
 }
 
-void Led::set(const bool* sensorFlags) {
-    static const CRGB colours[] = {CRGB::Red, CRGB::Green, CRGB::Blue, CRGB::White, CRGB::Purple};
-    static const int idx[] = {RED, GREEN, BLUE, MAGNET, SERIAL_CONNECTED};
+void Led::set(int led_index, CRGB color) { this->leds[led_index] = color; }
 
-    fill_solid(leds, num_of_leds, CRGB::Black);
-    for (int i = 0; i < num_of_leds; i++) {
-        if (sensorFlags[idx[i]]) leds[idx[i]] = colours[i];
+void Led::setAll(CRGB color) {
+    for (int i=0; i<this->num_leds; i++) {
+        this->leds[i] = color;
     }
 }
 
-void Led::show(){
-    FastLED.show();
+void Led::blink(CRGB color, int time) {
+    this->setAll(color);
+    this->show();
+    delay(time);
+    this->setAll(CRGB::Black);
+    this->show();
+    delay(time);
 }
+
+void Led::show() { FastLED.show(); }
