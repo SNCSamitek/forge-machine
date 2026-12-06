@@ -9,7 +9,7 @@
 #include <Radio.h>
 #include <ServoJoint.h>
 #include <Led.h>
-#include <Adafruit_PN532.h>
+#include <Sensors.h>
 
 /*
 Motor left_up = Motor(6, 7);
@@ -34,117 +34,46 @@ Claw claw(claw_servos, NUM_OF_SERVOS);
 //Telescoping Arm
 int lengthTelescope = 420;
 Telescope telescope{ServoJoint(SF3218MG), lengthTelescope};
-*/
-//Debugging LEDs
-Led leds;
 
-//Sensors
-Adafruit_PN532 nfc(-1, -1);
-bool sensorFlags[5] = {};
-int num_of_sensors;
-void initSensors();
-void updateSensors(bool*, int);
-
-/*
-#if defined (ESP32)
+//Radio
+#if defined (ESP32) 
 Radio radio{&Serial, 0, 0, true};
-#else
-//Radio radio(&Serial3);
+#else 
+Radio radio(&Serial3);
 #endif
 float controllerData[16];
-
-void printControllerData(bool success);
-long unsigned lastPrint = 0;
 */
+
+//Debugging LEDs
+const int MAG_PIN = A0;
+Led leds;
+Sensors sensors(MAG_PIN);
 void setup() {
+    /*
     Serial.begin(9600);
     Serial.println("Startup");
-    leds.init();
-    //initSensors();
-    /*
+    radio.init();
     car.init();
     ServoJoint::initDriver();
     if(!arm.init()) Serial.println("arm failed to initialize");
     if(!claw.init()) Serial.println("claw failed to initialize");
 
-    radio.init();
     for(size_t i=0;i<16;i++) controllerData[i] = 0;
     */
+    Serial.begin(9600);
+    Serial.println("Startup");
+    sensors.init();
+    leds.init();
 }
 
 void loop() {
-    //updateSensors(sensorFlags, 5);
-    leds.set(sensorFlags);
-    leds.show();
     /*
-    bool success = radio.update(controllerData);
-    // printControllerData(success);
-    if (!success) {
-        Serial.println("Couldn't read controller data");
-        return;
-    }
-    car.move(controllerData[1], controllerData[0], controllerData[3]);
-    */
+    bool radioOk = radio.update(controllerData);
+    //if(!radioOk) return; 
+    //car.move(controllerData[1], controllerData[0], controllerData[3]);
     // so far i ac don't know what channels we'll be using soooo...
-    // arm.move({controllerData[2], controllerData[4]});
-    // printControllerData(success);
+    // arm.move({controllerData[2], controllerData[4]});*/
+
+    sensors.update();
+    leds.show(sensors.getFlags(), true);
 }
-
-void initSensors(){
-  Serial.println("Starting NFC reader...");
-  nfc.begin();
-  uint32_t version = nfc.getFirmwareVersion();
-
-//Check if nfc tag
-  if (!version) {
-    Serial.println("PN532 not found!");
-    while (1);
-  }
-
-  Serial.println("PN532 detected!");
-
-  nfc.SAMConfig();
-
-  Serial.println("Ready to scan NFC cards!");
-}
-
-void updateSensors(bool* flags, int num_of_sensors){
-  uint8_t uid[7];
-  uint8_t uidLength;
-
-  bool success = nfc.readPassiveTargetID(
-    PN532_MIFARE_ISO14443A, uid, &uidLength);
-
-  if (success) {
-    Serial.print("Card detected! UID: ");
-
-    flags[RED] = flags[GREEN] = flags[BLUE] = false;   // clear each pass
-
-    if(uid[0]==0x8A) flags[RED] = 1;
-    else if(uid[0]==0x14) flags[GREEN] = 1;
-    else if(uid[0]==0x43) flags[BLUE] = 1;
-    else{
-      for(uint8_t i = 0; i< uidLength -1 ; i++){
-        Serial.print(uid[i],HEX);
-      }
-    }
-    Serial.println();
-    delay(1000);
-  }
-
-}
-
-/*
-void printControllerData(bool success) {
-    if (success && millis() - lastPrint > 100) {
-        lastPrint = millis();
-        for (int i = 0; i < NUMBER_OF_RECEIVER_CHANNELS; i++) {
-            Serial.print(controllerData[i]);
-            Serial.print('\t');
-        }
-        Serial.println();
-    } else {
-        Serial.println("Couldn't read controller");
-    }
-}*/
-

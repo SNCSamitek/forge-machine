@@ -1,20 +1,17 @@
 #pragma once
 #include <FastLED.h>
-
-enum FlagTypes{
-    RED, GREEN, BLUE,
-    MAGNET,
-    SERIAL_CONNECTED
-};
+#include "constants.h"
 
 class Led{
 private:
-    static constexpr int data_pin = 6;
-    static constexpr int num_of_leds = 5;
-    CRGB leds[num_of_leds];
+    static constexpr int data_pin = LED_PIN;
+    CRGB leds[NUM_OF_LEDS];
+
+    void setColours(int index, CRGB colour);
+    void blinkColour(int index, CRGB colour);
+    void clear();
 public:
     Led();
     void init();
-    void set(const bool*);
-    void show();
+    void show(bool* sensors, bool radioOk);
 };

@@ -3,19 +3,30 @@
 Led::Led(){}
 
 void Led::init(){
-    FastLED.addLeds<WS2811, data_pin, RGB>(leds, num_of_leds);
+    FastLED.addLeds<WS2811, data_pin, RGB>(leds, NUM_OF_LEDS);
 }
 
-void Led::set(const bool* sensorFlags) {
-    static const CRGB colours[] = {CRGB::Red, CRGB::Green, CRGB::Blue, CRGB::White, CRGB::Purple};
-    static const int idx[] = {RED, GREEN, BLUE, MAGNET, SERIAL_CONNECTED};
-
-    fill_solid(leds, num_of_leds, CRGB::Black);
-    for (int i = 0; i < num_of_leds; i++) {
-        if (sensorFlags[idx[i]]) leds[idx[i]] = colours[i];
-    }
+void Led::setColours(int index, CRGB colour) {
+    leds[index] = colour;
 }
 
-void Led::show(){
+void Led::blinkColour(int index, CRGB colour){
+    bool blink = 0;
+    EVERY_N_MILLISECONDS(500){blink = !blink;}
+    leds[index] = blink ? colour : CRGB::Black;
+}
+
+void Led::clear(){
+    fill_solid(leds, NUM_OF_LEDS, CRGB::Black);
+}
+
+void Led::show(bool* sensors, bool radioOk){
+    clear();
+    if(sensors[NFC_R]) setColours(NFC_R, CRGB::Red);
+    if(sensors[NFC_G]) setColours(NFC_G, CRGB::Green);
+    if(sensors[NFC_B]) setColours(NFC_B, CRGB::Blue);
+    if(sensors[MAGNET]) setColours(MAGNET, CRGB::Purple);
+    if(!radioOk) blinkColour(SERIAL_CONNECTED, CRGB::Yellow);
+    else setColours(SERIAL_CONNECTED, CRGB::Yellow);
     FastLED.show();
 }
