@@ -50,10 +50,7 @@ void Car::normalize(float* speeds, int num_speeds){
 }
 
 void Car::test() {
-    this->move(0, 100, 0);
-    delay(1000);
-    this->move(0, -100, 0);
-    delay(1000);
-    this->move(0, 0, 0);
-    delay(1000);
+    for(int i = 0; i < NUM_OF_MOTORS; i++){
+      this->_motors[i].test(100.0f);
+    }
 }

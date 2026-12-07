@@ -11,11 +11,11 @@
 #include <Led.h>
 #include <Sensors.h>
 
-/*
-Motor left_up = Motor(6, 7);
-Motor right_up = Motor(9, 8);
-Motor left_down = Motor(10, 11);
-Motor right_down = Motor(13, 12);
+
+Motor left_up = Motor(7, 6);
+Motor right_up =  Motor(9, 8);
+Motor left_down = Motor(13, 12);
+Motor right_down =  Motor(11, 10);
 
 Motor motors[NUM_OF_MOTORS] = {left_up, right_up, left_down, right_down,};
 
@@ -36,44 +36,40 @@ int lengthTelescope = 420;
 Telescope telescope{ServoJoint(SF3218MG), lengthTelescope};
 
 //Radio
-#if defined (ESP32) 
+#if defined (ESP32)
 Radio radio{&Serial, 0, 0, true};
-#else 
+#else
 Radio radio(&Serial3);
 #endif
 float controllerData[16];
-*/
+
 
 //Debugging LEDs
 const int MAG_PIN = A0;
 Led leds;
 Sensors sensors(MAG_PIN);
 void setup() {
-    /*
+
     Serial.begin(9600);
     Serial.println("Startup");
     radio.init();
     car.init();
-    ServoJoint::initDriver();
-    if(!arm.init()) Serial.println("arm failed to initialize");
-    if(!claw.init()) Serial.println("claw failed to initialize");
+    leds.init();
+    // sensors.init();
+    // ServoJoint::initDriver();
+    // if(!arm.init()) Serial.println("arm failed to initialize");
+    // if(!claw.init()) Serial.println("claw failed to initialize");
 
     for(size_t i=0;i<16;i++) controllerData[i] = 0;
-    */
-    Serial.begin(9600);
-    Serial.println("Startup");
-    sensors.init();
-    leds.init();
 }
 
 void loop() {
-    /*
     bool radioOk = radio.update(controllerData);
-    //if(!radioOk) return; 
-    //car.move(controllerData[1], controllerData[0], controllerData[3]);
+    if(!radioOk) return;
+    car.move(controllerData[1], -controllerData[0], -controllerData[3]);
     // so far i ac don't know what channels we'll be using soooo...
-    // arm.move({controllerData[2], controllerData[4]});*/
+    // arm.move({controllerData[2], controllerData[4]});
 
-    sensors.update();
-    leds.show(sensors.getFlags(), true);
+    // sensors.update();
+    // leds.show(sensors.getFlags(), radioOk);
 }
