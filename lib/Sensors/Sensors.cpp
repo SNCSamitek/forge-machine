@@ -38,13 +38,19 @@ void Sensors::updateNfc(){
   }
 }
 
+int Sensors::updateMag(){
+  int mag_val = analogRead(magnet_pin);
+  sensorFlags[MAGNET] = (mag_val < MAG_LOW || mag_val > MAG_HIGH);
+  return mag_val;
+}
+
 void Sensors::init(){  
     initMag();
     initNfc();
 }
 
-void Sensors::update(){
+int Sensors::update(){
   for(int i = 0; i < NUM_SENSOR_FLAGS; i++) sensorFlags[i] = 0;
   updateNfc();
-  updateMag();
+  return updateMag();
 }

@@ -10,7 +10,7 @@
 #include <ServoJoint.h>
 #include <Led.h>
 #include <Sensors.h>
-
+#include <LiquidCrystal_I2C.h>
 
 Motor left_up = Motor(7, 6);
 Motor right_up =  Motor(9, 8);
@@ -43,19 +43,17 @@ Radio radio(&Serial3);
 #endif
 float controllerData[16];
 
-
 //Debugging LEDs
-const int MAG_PIN = A0;
 Led leds;
 Sensors sensors(MAG_PIN);
-void setup() {
 
+void setup() {
     Serial.begin(9600);
     Serial.println("Startup");
     radio.init();
     car.init();
     leds.init();
-    // sensors.init();
+    sensors.init();
     // ServoJoint::initDriver();
     // if(!arm.init()) Serial.println("arm failed to initialize");
     // if(!claw.init()) Serial.println("claw failed to initialize");
@@ -65,6 +63,8 @@ void setup() {
 
 void loop() {
     bool radioOk = radio.update(controllerData);
+    sensors.update();
+    leds.show(sensors.getFlags(), radioOk);
     if(!radioOk) return;
     car.move(controllerData[1], -controllerData[0], -controllerData[3]);
     // so far i ac don't know what channels we'll be using soooo...

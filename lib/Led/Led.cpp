@@ -22,11 +22,11 @@ void Led::clear(){
 
 void Led::show(bool* sensors, bool radioOk){
     clear();
-    if(sensors[NFC_R]) setColours(NFC_R, CRGB::Red);
-    if(sensors[NFC_G]) setColours(NFC_G, CRGB::Green);
-    if(sensors[NFC_B]) setColours(NFC_B, CRGB::Blue);
-    if(sensors[MAGNET]) setColours(MAGNET, CRGB::Purple);
-    if(!radioOk) blinkColour(SERIAL_CONNECTED, CRGB::Yellow);
-    else setColours(SERIAL_CONNECTED, CRGB::Yellow);
+    if(sensors[NFC_R]) setColours(0, CRGB::Red);
+    if(sensors[NFC_G]) setColours(0, CRGB::Green);
+    if(sensors[NFC_B]) setColours(0, CRGB::Blue);
+    if(sensors[MAGNET]) setColours(1, CRGB::Purple);
+    if(!radioOk) blinkColour(2, CRGB::Yellow);
+    else setColours(2, CRGB::Yellow);
     FastLED.show();
 }
