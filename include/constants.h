@@ -1,11 +1,13 @@
 #pragma once
 
+//Car
 #define NUM_OF_MOTORS 4
 enum MotorIndex { LU, RU, LD, RD };
 
 enum MovesIndex { VX, VY, ROT };
 #define NUMBER_OF_RECEIVER_CHANNELS 16
 
+//Arm
 const float FOREARM_LENGTH = 10.0f;
 const float BICEP_LENGTH = 10.0f;
 enum { shoulderAngle, elbowAngle };
@@ -13,7 +15,13 @@ enum { shoulderAngle, elbowAngle };
 const int SERVO_FREQ = 50;
 const int NUM_OF_SERVOS = 2;
 
+//Sensors
 #define NUM_SENSOR_FLAGS 4
+#define MAG_PIN A0
+#define MAG_LOW 130
+#define MAG_HIGH 170
+enum FlagTypes{NFC_R, NFC_G, NFC_B, MAGNET, SERIAL_CONNECTED};
+
+//Leds
 #define NUM_OF_LEDS 5
 #define LED_PIN 5
-enum FlagTypes{NFC_R, NFC_G, NFC_B, MAGNET, SERIAL_CONNECTED};

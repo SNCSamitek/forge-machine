@@ -12,13 +12,10 @@ class Sensors{
         void updateNfc();
 
         inline void initMag(){pinMode(magnet_pin, INPUT);}
-        inline void updateMag(){
-            int mag_val = analogRead(magnet_pin);
-            sensorFlags[MAGNET] = (mag_val < 100 || mag_val > 140);
-        }
+        int updateMag();
     public:
         Sensors(int magnet_pin);
         void init();
-        void update();
+        int update();
         bool* getFlags(){return sensorFlags;}
 };
