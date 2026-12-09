@@ -41,7 +41,7 @@ Radio radio{&Serial, 0, 0, true};
 #else
 Radio radio(&Serial3);
 #endif
-float controllerData[16];
+float controllerData[NUMBER_OF_RECEIVER_CHANNELS];
 
 //Debugging LEDs
 Led leds;
@@ -52,8 +52,8 @@ void setup() {
     Serial.println("Startup");
     radio.init();
     car.init();
-    leds.init();
-    sensors.init();
+    // leds.init();
+    // sensors.init();
     // ServoJoint::initDriver();
     // if(!arm.init()) Serial.println("arm failed to initialize");
     // if(!claw.init()) Serial.println("claw failed to initialize");
@@ -63,13 +63,11 @@ void setup() {
 
 void loop() {
     bool radioOk = radio.update(controllerData);
-    sensors.update();
-    leds.show(sensors.getFlags(), radioOk);
-    if(!radioOk) return;
-    car.move(controllerData[1], -controllerData[0], -controllerData[3]);
-    // so far i ac don't know what channels we'll be using soooo...
-    // arm.move({controllerData[2], controllerData[4]});
-
     // sensors.update();
     // leds.show(sensors.getFlags(), radioOk);
+    if(!radioOk) return;
+    car.moveWithControllerData(controllerData);
+
+    // so far i ac don't know what channels we'll be using soooo...
+    // arm.move({controllerData[2], controllerData[4]});
 }

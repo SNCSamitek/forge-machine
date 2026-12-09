@@ -1,4 +1,5 @@
 #include "Radio.h"
+#include "HardwareSerial.h"
 #include "sbus.h"
 #include "constants.h"
 #include <Arduino.h>
@@ -6,9 +7,9 @@
 const int maxValue = 1792;
 const int minValue = 172;
 const int zeroValue = 992;
-const int maxOut = 255;
-const int minOut = -255;
-const int deadzone = 8;
+const float maxOut = 100.0f;
+const float minOut = -100.0f;
+const int deadzone = 1.0f;
 
 #if defined (ESP32)
 Radio::Radio(HardwareSerial* serial, const int8_t rxpin, const int8_t txpin,
@@ -28,8 +29,9 @@ bool Radio::readControllerData() {
 }
 
 float Radio::normalizeControllerValue(int value) {
-    float scale = (float)(maxOut - minOut) / (maxValue - minValue);
-    int normalized = (((float)value) - zeroValue) * scale;
+    float f_value = (float) value;
+    float scale = (maxOut - minOut) / (float)(maxValue - minValue);
+    float normalized = (f_value - zeroValue) * scale;
 
     if (abs(normalized) < deadzone)
         return 0.0;
@@ -45,4 +47,13 @@ bool Radio::update(float* controllerData) {
         controllerData[i] = normalizeControllerValue(data.ch[i]);
 
     return true;
+}
+
+void Radio::test(){
+    Serial.println("Controller data");
+    for (int i=0;i<NUMBER_OF_RECEIVER_CHANNELS;i++) {
+        Serial.print(this->data.ch[i]);
+        Serial.print(" ");
+    }
+    Serial.println();
 }

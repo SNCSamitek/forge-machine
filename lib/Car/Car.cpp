@@ -1,5 +1,4 @@
 #include "Car.h"
-#include "Arduino.h"
 #include "Motor.h"
 #include "constants.h"
 
@@ -19,10 +18,16 @@ void Car::move(float vx, float vy, float omega){
   speeds[LD] = vx + vy - omega;
   speeds[RD] = vx - vy + omega;
 
-  // this->normalize(speeds, NUM_OF_MOTORS);
-
   for(int i = 0; i < _num_motors; i++)
     setMotor(_motors[i], speeds[i]);
+}
+
+void Car::moveWithControllerData(float *controllerData){
+    // The speed multiplier is the little switch on the top left
+    // If its on it boosts your speed
+    float speedMultiplier = controllerData[4] >= 0.0f ? 1.0f : 0.5f;
+
+    this->move(speedMultiplier * controllerData[1], speedMultiplier * -controllerData[0], speedMultiplier * -controllerData[3]);
 }
 
 void Car::setMotor(Motor& m, float speed){
@@ -30,23 +35,6 @@ void Car::setMotor(Motor& m, float speed){
     m.backward(-speed);
   else
     m.forward(speed);
-}
-
-void Car::normalize(float* speeds, int num_speeds){
-  int maxSpeed = 0;
-
-  //find max
-  for(int i = 0; i < NUM_OF_MOTORS; i++){
-    int mag = abs(speeds[i]);
-    if(mag > maxSpeed) maxSpeed = mag;
-  }
-
-  //normalize
-  if(maxSpeed > 255){
-    for(int i = 0; i < NUM_OF_MOTORS; i++){
-      speeds[i] = (long)speeds[i] * 255/maxSpeed;
-    }
-  }
 }
 
 void Car::test() {

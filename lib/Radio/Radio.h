@@ -19,4 +19,5 @@ class Radio {
     bool readControllerData();
     float normalizeControllerValue(int value);
     bool update(float* controllerData);
+    void test();
 };

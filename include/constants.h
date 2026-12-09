@@ -20,7 +20,7 @@ const int NUM_OF_SERVOS = 2;
 #define MAG_PIN A0
 #define MAG_LOW 130
 #define MAG_HIGH 170
-enum FlagTypes{NFC_R, NFC_G, NFC_B, MAGNET, SERIAL_CONNECTED};
+enum FlagTypes{NFC_R, NFC_G, NFC_B, MAGNET};
 
 //Leds
 #define NUM_OF_LEDS 5

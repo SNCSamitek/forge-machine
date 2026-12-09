@@ -6,7 +6,7 @@ void Led::init(){
     FastLED.addLeds<WS2811, data_pin, RGB>(leds, NUM_OF_LEDS);
 }
 
-void Led::setColours(int index, CRGB colour) {
+void Led::setColour(int index, CRGB colour) {
     leds[index] = colour;
 }
 
@@ -22,11 +22,11 @@ void Led::clear(){
 
 void Led::show(bool* sensors, bool radioOk){
     clear();
-    if(sensors[NFC_R]) setColours(0, CRGB::Red);
-    if(sensors[NFC_G]) setColours(0, CRGB::Green);
-    if(sensors[NFC_B]) setColours(0, CRGB::Blue);
-    if(sensors[MAGNET]) setColours(1, CRGB::Purple);
+    if(sensors[NFC_R]) setColour(0, CRGB::Red);
+    if(sensors[NFC_G]) setColour(0, CRGB::Green);
+    if(sensors[NFC_B]) setColour(0, CRGB::Blue);
+    if(sensors[MAGNET]) setColour(1, CRGB::Purple);
     if(!radioOk) blinkColour(2, CRGB::Yellow);
-    else setColours(2, CRGB::Yellow);
+    else setColour(2, CRGB::Yellow);
     FastLED.show();
 }
