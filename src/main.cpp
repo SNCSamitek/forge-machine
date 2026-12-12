@@ -52,8 +52,8 @@ void setup() {
     Serial.println("Startup");
     radio.init();
     car.init();
-    // leds.init();
-    // sensors.init();
+    leds.init();
+    if(!sensors.init()) Serial.println("PN532 not found. Check wiring or I2C switch");
     // ServoJoint::initDriver();
     // if(!arm.init()) Serial.println("arm failed to initialize");
     // if(!claw.init()) Serial.println("claw failed to initialize");
@@ -63,8 +63,8 @@ void setup() {
 
 void loop() {
     bool radioOk = radio.update(controllerData);
-    // sensors.update();
-    // leds.show(sensors.getFlags(), radioOk);
+    sensors.update();
+    leds.show(sensors.getFlags(), radioOk);
     if(!radioOk) return;
     car.moveWithControllerData(controllerData);
 

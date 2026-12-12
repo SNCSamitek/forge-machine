@@ -8,14 +8,14 @@ class Sensors{
         int magnet_pin;
         bool sensorFlags[NUM_SENSOR_FLAGS];
         
-        void initNfc();
+        bool initNfc();
         void updateNfc();
 
         inline void initMag(){pinMode(magnet_pin, INPUT);}
         int updateMag();
     public:
         Sensors(int magnet_pin);
-        void init();
+        bool init();
         int update();
         bool* getFlags(){return sensorFlags;}
 };
