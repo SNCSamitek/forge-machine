@@ -3,19 +3,17 @@
 
 Sensors::Sensors(int magnet_pin): magnet_pin(magnet_pin){}
 
-void Sensors::initNfc(){    
+bool Sensors::initNfc(){    
     nfc.begin();
 
     uint32_t versiondata = nfc.getFirmwareVersion();
-    if (!versiondata) {
-        Serial.println("PN532 not found. Check wiring and interface mode switch.");
-        while (1);
-    }
+    if (!versiondata) return false;
     Serial.print("Found PN532 firmware version: ");
     Serial.println((versiondata >> 16) & 0xFF, DEC);
 
     nfc.SAMConfig();
     Serial.println("Waiting for NFC card...");
+    return true;
 }
 
 void Sensors::updateNfc(){
@@ -44,9 +42,9 @@ int Sensors::updateMag(){
   return mag_val;
 }
 
-void Sensors::init(){  
+bool Sensors::init(){  
     initMag();
-    initNfc();
+    return initNfc();
 }
 
 int Sensors::update(){
