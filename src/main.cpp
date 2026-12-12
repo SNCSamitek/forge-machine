@@ -58,7 +58,7 @@ void setup() {
     // if(!arm.init()) Serial.println("arm failed to initialize");
     // if(!claw.init()) Serial.println("claw failed to initialize");
 
-    for(size_t i=0;i<16;i++) controllerData[i] = 0;
+    for(size_t i=0; i < NUMBER_OF_RECEIVER_CHANNELS; i++) controllerData[i] = 0;
 }
 
 void loop() {

@@ -1,19 +1,22 @@
 #include "Sensors.h"
 
 
-Sensors::Sensors(int magnet_pin): magnet_pin(magnet_pin){}
+Sensors::Sensors(int magnet_pin): nfcReady(false), magnet_pin(magnet_pin){}
 
 bool Sensors::initNfc(){    
     nfc.begin();
 
     uint32_t versiondata = nfc.getFirmwareVersion();
     if (!versiondata) return false;
+    nfcReady = true;
+
     Serial.print("Found PN532 firmware version: ");
     Serial.println((versiondata >> 16) & 0xFF, DEC);
 
     nfc.SAMConfig();
     Serial.println("Waiting for NFC card...");
-    return true;
+
+    return nfcReady;
 }
 
 void Sensors::updateNfc(){
@@ -49,6 +52,6 @@ bool Sensors::init(){
 
 int Sensors::update(){
   for(int i = 0; i < NUM_SENSOR_FLAGS; i++) sensorFlags[i] = 0;
-  updateNfc();
+  if(nfcReady) updateNfc();
   return updateMag();
 }
