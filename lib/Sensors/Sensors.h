@@ -5,8 +5,9 @@
 class Sensors{
     private:
         Adafruit_PN532 nfc{255, 255};
+        bool nfcReady;
         int magnet_pin;
-        bool sensorFlags[NUM_SENSOR_FLAGS];
+        bool sensorFlags[NUM_SENSOR_FLAGS] = {};
         
         bool initNfc();
         void updateNfc();
