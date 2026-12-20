@@ -13,7 +13,7 @@ class Car {
     Car(Motor* motors, int num_motors);
     void init();
     void move(float vx, float vy, float omega);
-    void moveWithControllerData(float* controllerData);
+    void moveWithControllerData(const float* controllerData);
     void setMotor(Motor& m, float speed);
     void test();
 };

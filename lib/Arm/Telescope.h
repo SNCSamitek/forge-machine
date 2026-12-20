@@ -1,11 +1,16 @@
 #pragma once
 #include "ServoJoint.h"
+#include "constants.h"
+
+enum Servos{VERT_ONE, VERT_TWO, VERT_THREE, HORT};
 
 class Telescope{
     private:
-        ServoJoint servo;
+        ServoJoint* servos;
+        int numOfServos;
+        static float floatMap(float x, float in_min, float in_max, float out_min, float out_max);
     public:
-        Telescope(ServoJoint servo, int length);
-        void init();
-        void writeAngles(float angle);
+        Telescope(ServoJoint*, int);
+        bool init();
+        void move(float verticalChannel, float horizontalChannel);
 };
