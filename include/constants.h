@@ -13,7 +13,10 @@ const float BICEP_LENGTH = 10.0f;
 enum { shoulderAngle, elbowAngle };
 
 const int SERVO_FREQ = 50;
-const int NUM_OF_SERVOS = 2;
+#define NUM_OF_SERVOS 2
+
+//Telescope
+#define NUM_TELE_SERVOS 4
 
 //Sensors
 #define NUM_SENSOR_FLAGS 4

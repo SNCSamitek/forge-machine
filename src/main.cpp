@@ -33,7 +33,10 @@ Claw claw(claw_servos, NUM_OF_SERVOS);
 
 //Telescoping Arm
 int lengthTelescope = 420;
-Telescope telescope{ServoJoint(SF3218MG), lengthTelescope};
+ServoJoint telescope_servos[NUM_TELE_SERVOS] = {ServoJoint(SF3218MG), ServoJoint(SF3218MG), 
+    ServoJoint(SF3218MG), ServoJoint(SF3218MG)};
+
+Telescope telescope{telescope_servos, NUM_TELE_SERVOS};
 
 //Radio
 #if defined (ESP32)
@@ -54,9 +57,10 @@ void setup() {
     car.init();
     leds.init();
     if(!sensors.init()) Serial.println("PN532 not found. Check wiring or I2C switch");
-    // ServoJoint::initDriver();
-    // if(!arm.init()) Serial.println("arm failed to initialize");
-    // if(!claw.init()) Serial.println("claw failed to initialize");
+    ServoJoint::initDriver();
+    if(telescope.init()) Serial.println("telescope failed to initialize");
+    //if(!arm.init()) Serial.println("arm failed to initialize");
+    //if(!claw.init()) Serial.println("claw failed to initialize");
 
     for(size_t i=0; i < NUMBER_OF_RECEIVER_CHANNELS; i++) controllerData[i] = 0;
 }
@@ -67,7 +71,7 @@ void loop() {
     leds.show(sensors.getFlags(), radioOk);
     if(!radioOk) return;
     car.moveWithControllerData(controllerData);
-
+    telescope.move(controllerData[4], controllerData[5]);
     // so far i ac don't know what channels we'll be using soooo...
     // arm.move({controllerData[2], controllerData[4]});
 }

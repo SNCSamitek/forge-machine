@@ -22,7 +22,7 @@ void Car::move(float vx, float vy, float omega){
     setMotor(_motors[i], speeds[i]);
 }
 
-void Car::moveWithControllerData(float *controllerData){
+void Car::moveWithControllerData(const float *controllerData){
     // The speed multiplier is the little switch on the top left
     // If its on it boosts your speed
     float speedMultiplier = controllerData[4] >= 0.0f ? 1.0f : 0.5f;
