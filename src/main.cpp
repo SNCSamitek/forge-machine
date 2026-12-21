@@ -22,19 +22,23 @@ Motor motors[NUM_OF_MOTORS] = {left_up, right_up, left_down, right_down,};
 Car car{motors, NUM_OF_MOTORS};
 
 constexpr ServoSpec SF3218MG = {500, 2400, 270, 300};
+constexpr ServoSpec goBilda = {500, 2500, 300, 200};
 
 // Please initialize shoulder first, elbow second
+/*
 ServoJoint arm_servos[NUM_OF_SERVOS] = {ServoJoint(SF3218MG), ServoJoint(SF3218MG)};
 Arm arm(arm_servos, NUM_OF_SERVOS, BICEP_LENGTH, FOREARM_LENGTH);
 
 //Please initialize wrist first, fingers second
 ServoJoint claw_servos[NUM_OF_SERVOS] = {ServoJoint(SF3218MG), ServoJoint(SF3218MG)};
 Claw claw(claw_servos, NUM_OF_SERVOS);
-
+*/
 //Telescoping Arm
 int lengthTelescope = 420;
-ServoJoint telescope_servos[NUM_TELE_SERVOS] = {ServoJoint(SF3218MG), ServoJoint(SF3218MG), 
-    ServoJoint(SF3218MG), ServoJoint(SF3218MG)};
+ServoJoint telescope_servos[NUM_TELE_SERVOS] = {
+    ServoJoint(goBilda, ID_VERT_ONE), ServoJoint(goBilda, ID_VERT_TWO), 
+    ServoJoint(goBilda, ID_VERT_THREE), ServoJoint(goBilda /*temporary*/, 1)
+};
 
 Telescope telescope{telescope_servos, NUM_TELE_SERVOS};
 
@@ -57,6 +61,7 @@ void setup() {
     car.init();
     leds.init();
     if(!sensors.init()) Serial.println("PN532 not found. Check wiring or I2C switch");
+
     ServoJoint::initDriver();
     if(telescope.init()) Serial.println("telescope failed to initialize");
     //if(!arm.init()) Serial.println("arm failed to initialize");
@@ -71,7 +76,7 @@ void loop() {
     leds.show(sensors.getFlags(), radioOk);
     if(!radioOk) return;
     car.moveWithControllerData(controllerData);
-    telescope.move(controllerData[4], controllerData[5]);
+    telescope.move(controllerData[RADIO_TELE_VERT], controllerData[RADIO_TELE_HORT]);
     // so far i ac don't know what channels we'll be using soooo...
     // arm.move({controllerData[2], controllerData[4]});
 }
