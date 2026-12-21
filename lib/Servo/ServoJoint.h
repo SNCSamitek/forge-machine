@@ -10,8 +10,6 @@ struct ServoSpec {
 class ServoJoint {
 private:
     static Adafruit_PWMServoDriver pwm;
-    static int servoIdGenerator;
-
     int servoId;
     ServoSpec spec;
 
@@ -23,7 +21,7 @@ private:
 public:
     static void initDriver();
 
-    ServoJoint(const ServoSpec& spec);
+    ServoJoint(const ServoSpec& spec, int servoId);
     void begin(float startDeg);
     void update(float targetDeg);
 };

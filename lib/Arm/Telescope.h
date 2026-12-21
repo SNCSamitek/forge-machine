@@ -12,5 +12,7 @@ class Telescope{
     public:
         Telescope(ServoJoint*, int);
         bool init();
+        void init_test();
         void move(float verticalChannel, float horizontalChannel);
+        void test();
 };

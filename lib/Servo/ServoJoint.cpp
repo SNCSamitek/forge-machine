@@ -1,11 +1,9 @@
 #include "ServoJoint.h"
 #include "constants.h"
 
-Adafruit_PWMServoDriver ServoJoint::pwm = Adafruit_PWMServoDriver();
-int ServoJoint::servoIdGenerator = 0;
+Adafruit_PWMServoDriver ServoJoint::pwm = Adafruit_PWMServoDriver(0x40);
 
-
-ServoJoint::ServoJoint(const ServoSpec& spec) : servoId(servoIdGenerator++), spec(spec), 
+ServoJoint::ServoJoint(const ServoSpec& spec, int servoId) : servoId(servoId), spec(spec), 
 current(0), target(0), lastMs(0){}
 
 void ServoJoint::initDriver(){
