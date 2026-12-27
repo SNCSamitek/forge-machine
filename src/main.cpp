@@ -74,6 +74,7 @@ void loop() {
     bool radioOk = radio.update(controllerData);
     sensors.update();
     leds.show(sensors.getFlags(), radioOk);
+    telescope.test();
     if(!radioOk) return;
     car.moveWithControllerData(controllerData);
     telescope.move(controllerData[RADIO_TELE_VERT], controllerData[RADIO_TELE_HORT]);

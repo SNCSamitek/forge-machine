@@ -18,6 +18,10 @@ void ServoJoint::begin(float startDeg){
     write(current); 
 }
 
+void ServoJoint::spinContinuous(int direction){
+    pwm.writeMicroseconds(servoId, STOP_US + SERVO_SPEED * direction);
+}
+
 void ServoJoint::write(float deg) {
     float us = spec.minUs + (deg / spec.rangeDeg) * (spec.maxUs - spec.minUs);
     pwm.writeMicroseconds(servoId, (uint16_t)us);
