@@ -24,4 +24,5 @@ public:
     ServoJoint(const ServoSpec& spec, int servoId);
     void begin(float startDeg);
     void update(float targetDeg);
+    void spinContinuous(int direction);
 };

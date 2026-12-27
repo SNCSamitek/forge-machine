@@ -21,14 +21,12 @@ const int SERVO_FREQ = 50;
 #define RADIO_TELE_VERT 5
 #define RADIO_TELE_HORT 6
 
-#define HORT_MIN 0.0f //to be calibrated
-#define HORT_MAX 300.0f //to be calibrated
-#define VERT_MIN 0.0f //calibrated
-#define VERT_MAX 300.0f //to be calibrated
+#define STOP_US 1450
+#define SERVO_SPEED 250
 
-#define ID_VERT_ONE 0
+#define ID_VERT_ONE 4
 #define ID_VERT_TWO 5
-#define ID_VERT_THREE 15
+#define ID_VERT_THREE 3
 
 //Sensors
 #define NUM_SENSOR_FLAGS 4

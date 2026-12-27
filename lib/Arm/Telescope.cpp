@@ -6,21 +6,24 @@ servos(servos), numOfServos(numOfServos){}
 
 bool Telescope::init(){
     if(servos == nullptr || numOfServos != 4) return false;
-    for(int i = 0; i < numOfServos; i++) servos[i].begin(VERT_MIN);
+    for(int i = 0; i < numOfServos; i++) servos[i].spinContinuous(STOP);
     return true;
 }
 
+Motion Telescope::radioToMove(float channel){
+    if(channel > 0.9) return POS;
+    if(channel < -0.9) return NEG;
+    return STOP;
+}
 void Telescope::move(float verticalChannel, float horizontalChannel){
-    for(int i = 0; i < numOfServos; i++){
-        if(i == HORT) {
-            if(horizontalChannel < -0.9f) servos[i].update(HORT_MIN);
-            else if(horizontalChannel > 0.9f) servos[i].update(HORT_MAX);
-        }
-        else{
-            if(verticalChannel < -0.9f) servos[i].update(VERT_MIN);
-            else if(verticalChannel > 0.9f) servos[i].update(300.0f);
-        }
-    }
+    goUp(radioToMove(verticalChannel));
+    servos[HORT].spinContinuous((int)radioToMove(horizontalChannel));
+}
+
+void Telescope::goUp(Motion motion){
+    servos[VERT_ONE].spinContinuous(motion);
+    servos[VERT_TWO].spinContinuous(-motion);
+    servos[VERT_THREE].spinContinuous(motion);
 }
 
 float Telescope::floatMap(float x, float in_min, float in_max, float out_min, float out_max){
@@ -28,9 +31,7 @@ float Telescope::floatMap(float x, float in_min, float in_max, float out_min, fl
 }
 
 void Telescope::test(){
-    servos[VERT_ONE].update(300.0f);
-    servos[VERT_TWO].update(300.0f);
-    servos[VERT_THREE].update(300.0f);
+    goUp(NEG);
 }
 
 void Telescope::init_test(){
