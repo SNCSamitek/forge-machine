@@ -60,3 +60,9 @@ void Motor::test(float speed) {
     this->stop();
     delay(1000);
 }
+void Motor::LA_extend() { // linear actuator extend top left arm of chassis
+   this -> forward(100);
+}
+void Motor::LA_retract() { //linear actuator retract top left arm of chassis
+   this -> backward(100);
+}

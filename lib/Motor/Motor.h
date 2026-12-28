@@ -17,4 +17,6 @@ class Motor {
     void brake();
     void test(int speed);
     void test(float speed);
+    void LA_extend(); // linear actuator extend top left arm of chassis
+    void LA_retract(); // linear actuator retract top left arm of chassis
 };

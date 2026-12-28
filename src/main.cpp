@@ -16,6 +16,7 @@ Motor left_up = Motor(7, 6);
 Motor right_up =  Motor(9, 8);
 Motor left_down = Motor(13, 12);
 Motor right_down =  Motor(11, 10);
+Motor linear_actuator = Motor(5, 4);
 
 Motor motors[NUM_OF_MOTORS] = {left_up, right_up, left_down, right_down,};
 
