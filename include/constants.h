@@ -1,5 +1,8 @@
 #pragma once
 
+//Extender
+#define EXTEND_CHANNEL 7
+
 //Car
 #define NUM_OF_MOTORS 4
 enum MotorIndex { LU, RU, LD, RD };

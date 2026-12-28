@@ -12,11 +12,14 @@
 #include <Sensors.h>
 #include <LiquidCrystal_I2C.h>
 
+//Linear Actuator for startup
+void handleExtend(float extendChannel);
+Motor linear_actuator = Motor(2, 3);
+
 Motor left_up = Motor(7, 6);
 Motor right_up =  Motor(9, 8);
 Motor left_down = Motor(13, 12);
 Motor right_down =  Motor(11, 10);
-Motor linear_actuator = Motor(5, 4);
 
 Motor motors[NUM_OF_MOTORS] = {left_up, right_up, left_down, right_down,};
 
@@ -73,12 +76,20 @@ void setup() {
 
 void loop() {
     bool radioOk = radio.update(controllerData);
+
     sensors.update();
     leds.show(sensors.getFlags(), radioOk);
-    telescope.test();
+
     if(!radioOk) return;
+    handleExtend(controllerData[EXTEND_CHANNEL]);
     car.moveWithControllerData(controllerData);
     telescope.move(controllerData[RADIO_TELE_VERT], controllerData[RADIO_TELE_HORT]);
     // so far i ac don't know what channels we'll be using soooo...
     // arm.move({controllerData[2], controllerData[4]});
+}
+
+void handleExtend(float extendChannel){
+    int extend = round(extendChannel/100);
+    if(extend == -1) linear_actuator.LA_retract();
+    else if(extend == 1) linear_actuator.LA_extend();
 }
