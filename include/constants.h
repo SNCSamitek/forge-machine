@@ -18,6 +18,9 @@ enum { shoulderAngle, elbowAngle };
 const int SERVO_FREQ = 50;
 #define NUM_OF_SERVOS 2
 
+//Servo
+#define SERVO_PROGRAM_PIN 16
+
 //Telescope
 #define NUM_TELE_SERVOS 4
 
@@ -30,6 +33,8 @@ const int SERVO_FREQ = 50;
 #define ID_VERT_ONE 4
 #define ID_VERT_TWO 5
 #define ID_VERT_THREE 3
+#define ID_HORT 8
+
 
 //Sensors
 #define NUM_SENSOR_FLAGS 4
@@ -37,6 +42,15 @@ const int SERVO_FREQ = 50;
 #define MAG_LOW 130
 #define MAG_HIGH 170
 enum FlagTypes{NFC_R, NFC_G, NFC_B, MAGNET};
+
+//Claw
+#define SHOULDER_CHANNEL 8
+#define ELBOW_CHANNEL 9
+#define WRIST_CHANNEL 10
+
+#define SHOULDER_ID 6
+#define ELBOW_ID 9
+#define WRIST_ID 15
 
 //Leds
 #define NUM_OF_LEDS 5

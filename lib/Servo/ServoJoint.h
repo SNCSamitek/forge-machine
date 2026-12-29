@@ -17,12 +17,14 @@ private:
     unsigned long lastMs;
 
     void write(float deg);
-
+    float maxDeg, minDeg;
 public:
     static void initDriver();
 
     ServoJoint(const ServoSpec& spec, int servoId);
+    ServoJoint(const ServoSpec& spec, int servoId, float minDeg, float maxDeg);
     void begin(float startDeg);
     void update(float targetDeg);
     void spinContinuous(int direction);
+    void spinContinuous(int direction, int servo_speed);
 };
