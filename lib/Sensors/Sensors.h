@@ -8,14 +8,15 @@ class Sensors{
         bool nfcReady;
         int magnet_pin;
         bool sensorFlags[NUM_SENSOR_FLAGS] = {};
-        
-        bool initNfc();
-        void updateNfc();
+
 
         inline void initMag(){pinMode(magnet_pin, INPUT);}
         int updateMag();
+        bool containsSubsequence(const uint8_t* data, size_t dataLen, const uint8_t* wanted, size_t wantedLen);
     public:
         Sensors(int magnet_pin);
+        bool initNfc();
+        void updateNfc();
         bool init();
         int update();
         bool* getFlags(){return sensorFlags;}
