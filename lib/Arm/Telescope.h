@@ -9,10 +9,10 @@ struct Orientation{
     float position, max, min;
 };
 
-#define HORT_MAX 420.0f
-#define HORT_MIN 420.0f
-#define VERT_MAX 420.0f
-#define VERT_MIN 420.0f
+#define HORT_MAX 7000
+#define HORT_MIN 0
+#define VERT_MAX 4200
+#define VERT_MIN 0
 
 class Telescope{
     private:
