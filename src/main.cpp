@@ -45,18 +45,14 @@ Claw claw(claw_servos, NUM_OF_SERVOS);
 */
 //Telescoping Arm
 ServoJoint telescope_servos[NUM_TELE_SERVOS] = {
-    ServoJoint(goBilda, ID_VERT_ONE), ServoJoint(goBilda, ID_VERT_TWO), 
+    ServoJoint(goBilda, ID_VERT_ONE), ServoJoint(goBilda, ID_VERT_TWO),
     ServoJoint(goBilda, ID_VERT_THREE), ServoJoint(goBilda, ID_HORT)
 };
 
 Telescope telescope{telescope_servos, NUM_TELE_SERVOS};
 
 //Radio
-#if defined (ESP32)
-Radio radio{&Serial, 0, 0, true};
-#else
 Radio radio(&Serial3);
-#endif
 float controllerData[NUMBER_OF_RECEIVER_CHANNELS];
 
 //Debugging LEDs
@@ -64,7 +60,7 @@ Led leds;
 Sensors sensors(MAG_PIN);
 
 //claws
-ServoJoint clawServos[] = {{goBilda, SHOULDER_ID}, {goBilda, ELBOW_ID}, {goBilda, WRIST_ID}};
+ServoJoint clawServos[] = {{goBilda, SHOULDER_ID, 60.0f, 202.0f}, {goBilda, ELBOW_ID}, {goBilda, WRIST_ID}};
 Claw claw(clawServos, 3);
 
 void setup() {
@@ -72,32 +68,38 @@ void setup() {
     Serial.println("Startup");
 
     ServoJoint::initDriver();
+    claw.init();
 
-    if(claw.init()) Serial.println("Claw failed to initialize");
-    if(telescope.init()) Serial.println("telescope failed to initialize");
-    /*
+    // if(claw.init()) Serial.println("Claw failed to initialize");
+    // if(telescope.init()) Serial.println("telescope failed to initialize");
+
     radio.init();
-    car.init();
-    leds.init();
-    if(!sensors.init()) Serial.println("PN532 not found. Check wiring or I2C switch");
-    if(!arm.init()) Serial.println("arm failed to initialize");
+    // car.init();
+    // leds.init();
+    // if(!sensors.init()) Serial.println("PN532 not found. Check wiring or I2C switch");
+    // if(!arm.init()) Serial.println("arm failed to initialize");
 
-    for(size_t i=0; i < NUMBER_OF_RECEIVER_CHANNELS; i++) controllerData[i] = 0;*/
+    for(size_t i=0; i < NUMBER_OF_RECEIVER_CHANNELS; i++) controllerData[i] = 0;
 }
 
 void loop() {
-    telescope.test();
-    /*
-    bool radioOk = radio.update(controllerData);
 
-    sensors.update();
-    leds.show(sensors.getFlags(), radioOk);
+    bool radioOk = radio.update(controllerData);
+    // radio.test();
+    // Serial.println(controllerData[SHOULDER_CHANNEL]);
+    // delay(1000);
+    // return;
+
+    // sensors.update();
+    // leds.show(sensors.getFlags(), radioOk);
 
     if(!radioOk) return;
-    handleExtend(controllerData[EXTEND_CHANNEL]);
-    car.moveWithControllerData(controllerData);
-    telescope.move(controllerData[RADIO_TELE_VERT], controllerData[RADIO_TELE_HORT]);
-    claw.update(controllerData[SHOULDER_CHANNEL], controllerData[ELBOW_CHANNEL], controllerData[WRIST_CHANNEL]);*/
+
+    // handleExtend(controllerData[EXTEND_CHANNEL]);
+    // car.moveWithControllerData(controllerData);
+    // telescope.move(controllerData[RADIO_TELE_VERT], controllerData[RADIO_TELE_HORT]);
+    claw.update(controllerData[SHOULDER_CHANNEL], controllerData[ELBOW_CHANNEL], controllerData[WRIST_CHANNEL]);
+    // delay(1000);
     // so far i ac don't know what channels we'll be using soooo...
     // arm.move({controllerData[2], controllerData[4]});
 }

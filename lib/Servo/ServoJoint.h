@@ -18,6 +18,8 @@ private:
 
     void write(float deg);
     float maxDeg, minDeg;
+
+    static float mapFloat(float value, float fromLow, float fromHigh, float toLow, float toHigh);
 public:
     static void initDriver();
 
@@ -25,6 +27,7 @@ public:
     ServoJoint(const ServoSpec& spec, int servoId, float minDeg, float maxDeg);
     void begin(float startDeg);
     void update(float targetDeg);
+    void setPercentage(float zeroTo100);
     void spinContinuous(int direction);
     void spinContinuous(int direction, int servo_speed);
 };

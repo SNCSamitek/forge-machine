@@ -11,12 +11,7 @@ const float maxOut = 100.0f;
 const float minOut = -100.0f;
 const int deadzone = 1.0f;
 
-#if defined (ESP32)
-Radio::Radio(HardwareSerial* serial, const int8_t rxpin, const int8_t txpin,
-       const bool inv) : sbus_rx(serial, rxpin, txpin, inv) {}
-#else
 Radio::Radio(HardwareSerial* serial) : sbus_rx(serial) {}
-#endif
 
 void Radio::init() { sbus_rx.Begin(); }
 

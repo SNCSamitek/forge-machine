@@ -70,6 +70,12 @@ Either the switch is not set. Or it is broken.
 
 Follow the [How to set a switch procedure](#How_to_set_a_switch_or_joystick_to_a_specific_channel)
 
+### Radio bound but not reading any values
+
+The reading values are all 0. The radio is never returning OK.
+
+- Make sure to follow the procedure to make the radio set to inverted sbus
+
 
 ### Resouces
 

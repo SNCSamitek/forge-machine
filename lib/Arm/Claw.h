@@ -1,8 +1,6 @@
 #pragma once
 #include "ServoJoint.h"
-#include "vector.h"
 
-enum ClawJoints{SHOULDER, ELBOW, WRIST};
 
 class Claw{
     private:
@@ -14,8 +12,10 @@ class Claw{
 
         Claw(ServoJoint* s, int num_of_servos);
         bool init();
-        void update(float wristChannel, float elbowChannel, float shoulderChannel);
+        void update(float shoulderChannel, float elbowChannel, float wristChannel);
+        void updateShoulder(float shoulderChannel);
+        void updateElbow(float elbowChannel);
+        void moveWrist(float angle);
 
         void close(uint8_t item);
-        void moveWrist(float angle);
 };
