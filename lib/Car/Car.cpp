@@ -2,7 +2,7 @@
 #include "Motor.h"
 #include "constants.h"
 
-Car::Car(Motor* motors, int num_motors, Motor& linear_actuator) : 
+Car::Car(Motor* motors, int num_motors, Motor& linear_actuator) :
 _motors(motors), _num_motors(num_motors), linear_actuator(linear_actuator){}
 
 void Car::init(){
@@ -29,7 +29,7 @@ void Car::moveWithControllerData(const float *controllerData){
 
     // The speed multiplier is the little switch on the top left
     // If its on it boosts your speed
-    float speedMultiplier = controllerData[BOOST_MOVEMENT_CHANNEL] >= 0.0f ? 1.0f : 0.5f;
+    float speedMultiplier = controllerData[BOOST_MOVEMENT_CHANNEL] >= 0.0f ? 1.0f : 0.7f;
     this->move(speedMultiplier * controllerData[X_MOVEMENT_CHANNEL], speedMultiplier * -controllerData[Y_MOVEMENT_CHANNEL], speedMultiplier * -controllerData[ROTATION_MOVEMENT_CHANNEL]);
 }
 

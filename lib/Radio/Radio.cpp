@@ -4,7 +4,7 @@
 #include "constants.h"
 #include <Arduino.h>
 
-const int maxValue = 1792;
+const int maxValue = 1810;
 const int minValue = 172;
 const int zeroValue = 992;
 const float maxOut = 100.0f;

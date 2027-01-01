@@ -1,7 +1,7 @@
 #include "Telescope.h"
 
 
-Telescope::Telescope(ServoJoint* servos, int numOfServos) : 
+Telescope::Telescope(ServoJoint* servos, int numOfServos) :
 servos(servos), numOfServos(numOfServos), verticalPosition(0), horizontalPosition(0),
 lastHort(0), lastVert(0){}
 

@@ -12,7 +12,10 @@ ServoJoint::ServoJoint(const ServoSpec& spec, int servoId) : servoId(servoId), s
 current(0), target(0), lastMs(0), maxDeg(spec.rangeDeg), minDeg(0){}
 
 void ServoJoint::initDriver(){
-    pwm.begin();
+    if(!pwm.begin()){
+        Serial.println("Couldn't start servo driver");
+        return;
+    }
     pwm.setOscillatorFrequency(27000000);
     pwm.setPWMFreq(SERVO_FREQ);
 }
@@ -25,7 +28,9 @@ void ServoJoint::begin(float startDeg){
 }
 
 void ServoJoint::spinContinuous(int direction){
-    pwm.writeMicroseconds(servoId, STOP_US + SERVO_SPEED * direction);
+    int value = STOP_US + SERVO_SPEED * direction;
+    Serial.println(value);
+    pwm.writeMicroseconds(servoId, value);
 }
 
 void ServoJoint::spinContinuous(int direction, int servo_speed){

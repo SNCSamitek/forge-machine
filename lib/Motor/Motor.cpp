@@ -15,7 +15,7 @@ void Motor::forward(int speed) {
 
 void Motor::forward(float speed) {
     constrain(speed, 0.0, 100.0);
-    int mapped = (int) map(speed, 0.0, 100.0f, 0.0f, 255.0f);
+    int mapped = (int)map(speed, 0.0, 100.0f, 0.0f, 255.0f);
     this->forward(mapped);
 }
 
@@ -61,8 +61,8 @@ void Motor::test(float speed) {
     delay(1000);
 }
 void Motor::LA_extend() { // linear actuator extend top left arm of chassis
-   this -> forward(100);
+    this->forward(100.0f);
 }
-void Motor::LA_retract() { //linear actuator retract top left arm of chassis
-   this -> backward(100);
+void Motor::LA_retract() { // linear actuator retract top left arm of chassis
+    this->backward(100.0f);
 }

@@ -1,7 +1,7 @@
 #include "HardwareSerial.h"
+#include "Servo.h"
 #include "constants.h"
 #include <Arduino.h>
-#include <Arm.h>
 #include <Claw.h>
 #include <Telescope.h>
 #include <Car.h>
@@ -12,11 +12,24 @@
 #include <Sensors.h>
 #include <LiquidCrystal_I2C.h>
 
-Motor linear_actuator = Motor(2, 3);
-Motor left_up = Motor(7, 6);
+//Linear Actuator for startup
+void handleExtend(float extendChannel);
+
+// MOTOR 2: in_1 = 5, in_2 = 4
+Motor linear_actuator = Motor(5, 4);
+
+// MOTOR 3: in_1 = 7, in_2 = 6
+Motor left_up = Motor(6, 7);
+
+// MOTOR 5: in_1 = 9, in_2 = 8
 Motor right_up =  Motor(9, 8);
-Motor left_down = Motor(13, 12);
+
+// MOTOR 1: in_1 = 13, in_2 = 12
+Motor left_down = Motor(12, 13);
+
+// MOTOR 4: in_1 = 11, in_2 = 10
 Motor right_down =  Motor(11, 10);
+
 Motor motors[NUM_OF_MOTORS] = {left_up, right_up, left_down, right_down,};
 Car car{motors, NUM_OF_MOTORS, linear_actuator};
 
@@ -40,18 +53,20 @@ Led leds;
 Sensors sensors(MAG_PIN);
 
 //claws
-ServoJoint clawServos[] = {{goBilda, SHOULDER_ID, 60.0f, 202.0f}, {goBilda, ELBOW_ID}, {goBilda, WRIST_ID}};
+ServoJoint clawServos[] = {{goBilda, SHOULDER_ID, 150.0f, 270.0f}, {goBilda, ELBOW_ID}, {goBilda, WRIST_ID, 160.0f, 240.0f}};
 Claw claw(clawServos, 3);
+
+Servo s;
 
 void setup() {
     Serial.begin(9600);
     Serial.println("Startup");
 
     ServoJoint::initDriver();
-    if(!claw.init()) Serial.println("Claw failed to initialize");
-    //if(telescope.init()) Serial.println("telescope failed to initialize");
+    // if(!claw.init()) Serial.println("Claw failed to initialize");
+    if(!telescope.init()) Serial.println("telescope failed to initialize");
 
-    radio.init();
+    // radio.init();
     // car.init();
     // leds.init();
     // if(!sensors.init()) Serial.println("PN532 not found. Check wiring or I2C switch");
@@ -61,19 +76,23 @@ void setup() {
 }
 
 void loop() {
+    // HI Sam, I have no idea why the top motors are not spinning
+    // My brain was fried yesterday but I'm sure you can figure it out
+    for (int i=0; i<NUM_TELE_SERVOS; i++) {
+        telescope_servos[i].spinContinuous(Motion::POS);
+        delay(3000);
+        telescope_servos[i].spinContinuous(Motion::NEG);
+        delay(3000);
+        telescope_servos[i].spinContinuous(Motion::STOP);
+        delay(3000);
+    }
 
-    bool radioOk = radio.update(controllerData);
-    // radio.test();
-    // Serial.println(controllerData[SHOULDER_CHANNEL]);
-    // delay(1000);
-    // return;
-
+    // bool radioOk = radio.update(controllerData);
     // sensors.update();
     // leds.show(sensors.getFlags(), radioOk);
 
-    if(!radioOk) return;
-
+    // if(!radioOk) return;
     // car.moveWithControllerData(controllerData);
-    // telescope.move(controllerData[RADIO_TELE_VERT], controllerData[RADIO_TELE_HORT]);
-    claw.update(controllerData[SHOULDER_CHANNEL], controllerData[ELBOW_CHANNEL], controllerData[WRIST_CHANNEL]);
+    // telescope.update(controllerData[TELE_VERT_CHANNEL], controllerData[TELE_HORT_CHANNEL]);
+    // claw.update(controllerData[SHOULDER_CHANNEL], controllerData[ELBOW_CHANNEL], controllerData[WRIST_CHANNEL]);
 }

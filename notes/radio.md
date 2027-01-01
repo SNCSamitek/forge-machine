@@ -76,6 +76,17 @@ The reading values are all 0. The radio is never returning OK.
 
 - Make sure to follow the procedure to make the radio set to inverted sbus
 
+### Radio not readig channels 12-16
+
+Make sure that the switches are showing values on the screen, if not, then see previous answers.
+
+By default, the TX16s radio controller only sends 12 Channels instead of 16. You have to change the controller settings to make it use 16.
+
+  - Press SYS Button 
+  - Go to ExpressLRS Script
+  - Set the packet rate to 100Hz Full
+  - You should see the mode change from 12ch to 16ch/2
+
 
 ### Resouces
 
