@@ -14,38 +14,51 @@ bool Telescope::init(){
 }
 
 void Telescope::update(float verticalChannel, float horizontalChannel){
-    moveVertical((Motion)round(verticalChannel));
-    moveHorizontal((Motion)round(horizontalChannel));
+    moveVertical((Motion)round(verticalChannel/100));
+    moveHorizontal((Motion)round(horizontalChannel/100));
 }
 
 
 void Telescope::moveVertical(Motion motion){
-    verticalPosition = constrain(verticalPosition, VERT_MIN, VERT_MAX);
-    verticalPosition += motion*(millis() - lastVert);
+    /*verticalPosition = constrain(verticalPosition, VERT_MIN, VERT_MAX);
+
+    int32_t dt = millis() - lastVert;
+    verticalPosition += motion*dt;
     lastVert = millis();
 
     if(!inRange(verticalPosition, VERT_MIN, VERT_MAX)) {
-        verticalPosition -= motion*(millis() - lastVert);
         servos[VERT_ONE].spinContinuous(STOP);
         servos[VERT_TWO].spinContinuous(STOP);
         servos[VERT_THREE].spinContinuous(STOP);
     }else{
-        servos[VERT_ONE].spinContinuous(motion);
-        servos[VERT_TWO].spinContinuous(-motion);
-        servos[VERT_THREE].spinContinuous(motion);
-    }
+        servos[VERT_ONE].spinContinuous(-motion);
+        servos[VERT_TWO].spinContinuous(motion);
+        servos[VERT_THREE].spinContinuous(-motion);
+    }*/
+    servos[VERT_ONE].spinContinuous(-motion);
+    servos[VERT_TWO].spinContinuous(motion, 225);
+    servos[VERT_THREE].spinContinuous(-motion);
 }
 
 //td3128 stopus 1450, maxus 2500, minus 500
 void Telescope::moveHorizontal(Motion motion){
+    /*
     horizontalPosition = constrain(horizontalPosition, HORT_MIN, HORT_MAX);
-    horizontalPosition += motion*(millis() - lastHort);
+
+    int32_t dt = millis() - lastHort;
+    horizontalPosition += motion*dt;
     lastHort = millis();
 
     if(!inRange(horizontalPosition, HORT_MIN, HORT_MAX)) servos[HORT].spinContinuous(STOP);
-    else servos[HORT].spinContinuous(motion, 950);
+    else servos[HORT].spinContinuous(-motion, 250);*/
+    servos[HORT].spinContinuous(-motion, 250);
 }
 
+void Telescope::stop(){
+    lastVert = millis();
+    lastHort = millis();
+    for(int i = 0; i < numOfServos; i++) servos[i].spinContinuous(STOP);
+}
 void Telescope::test(){
     servos[HORT].spinContinuous(POS, 950);
 }

@@ -27,13 +27,7 @@ void Claw::updateWrist(float wristChannel){
 }
 
 void Claw::updateElbow(float elbowChannel){
-    Serial.println(elbowChannel);
-    if(elbowChannel < 10.0f && elbowChannel > -10.0f)
-        this->servos[ELBOW].update(this->zero_degree_pos);
-    else if(elbowChannel < -50.0f)
-        this->servos[ELBOW].update(this->zero_degree_pos - 90.0f);
-    else if(elbowChannel > 50.0f)
-        this->servos[ELBOW].update(this->zero_degree_pos + 90.0f);
+    this->servos[ELBOW].update(this->zero_degree_pos + 90*round(elbowChannel/100));
 }
 
 void Claw::moveWrist(float angle){

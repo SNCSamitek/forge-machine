@@ -34,10 +34,10 @@ const int SERVO_FREQ = 50;
 #define STOP_US 1450
 #define SERVO_SPEED 250
 
-#define ID_VERT_ONE 3
+#define ID_VERT_ONE 8
 #define ID_VERT_TWO 11
 #define ID_VERT_THREE 12
-#define ID_HORT 0
+#define ID_HORT 9
 
 //Sensors
 #define NUM_SENSOR_FLAGS 4
@@ -51,9 +51,9 @@ enum FlagTypes{NFC_R, NFC_G, NFC_B, MAGNET};
 #define ELBOW_CHANNEL 10
 #define WRIST_CHANNEL 12
 
-#define SHOULDER_ID 8
-#define ELBOW_ID 4
-#define WRIST_ID 6
+#define SHOULDER_ID 7
+#define ELBOW_ID 6
+#define WRIST_ID 5
 
 enum ClawJoints{SHOULDER, ELBOW, WRIST};
 

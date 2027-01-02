@@ -56,43 +56,30 @@ Sensors sensors(MAG_PIN);
 ServoJoint clawServos[] = {{goBilda, SHOULDER_ID, 150.0f, 270.0f}, {goBilda, ELBOW_ID}, {goBilda, WRIST_ID, 160.0f, 240.0f}};
 Claw claw(clawServos, 3);
 
-Servo s;
-
 void setup() {
     Serial.begin(9600);
     Serial.println("Startup");
 
-    ServoJoint::initDriver();
-    // if(!claw.init()) Serial.println("Claw failed to initialize");
-    if(!telescope.init()) Serial.println("telescope failed to initialize");
+    leds.init();
+    if(!sensors.init()) Serial.println("PN532 not found. Check wiring or I2C switch");
 
-    // radio.init();
-    // car.init();
-    // leds.init();
-    // if(!sensors.init()) Serial.println("PN532 not found. Check wiring or I2C switch");
-    // if(!arm.init()) Serial.println("arm failed to initialize");
+    radio.init();
+    car.init();
+
+    ServoJoint::initDriver();
+    if(!telescope.init()) Serial.println("telescope failed to initialize");
+    if(!claw.init()) Serial.println("Claw failed to initialize");
 
     for(size_t i=0; i < NUMBER_OF_RECEIVER_CHANNELS; i++) controllerData[i] = 0;
 }
 
 void loop() {
-    // HI Sam, I have no idea why the top motors are not spinning
-    // My brain was fried yesterday but I'm sure you can figure it out
-    for (int i=0; i<NUM_TELE_SERVOS; i++) {
-        telescope_servos[i].spinContinuous(Motion::POS);
-        delay(3000);
-        telescope_servos[i].spinContinuous(Motion::NEG);
-        delay(3000);
-        telescope_servos[i].spinContinuous(Motion::STOP);
-        delay(3000);
-    }
+    bool radioOk = radio.update(controllerData);
+    sensors.update();
+    leds.show(sensors.getFlags(), radioOk);
+    if(!radioOk) return;
 
-    // bool radioOk = radio.update(controllerData);
-    // sensors.update();
-    // leds.show(sensors.getFlags(), radioOk);
-
-    // if(!radioOk) return;
-    // car.moveWithControllerData(controllerData);
-    // telescope.update(controllerData[TELE_VERT_CHANNEL], controllerData[TELE_HORT_CHANNEL]);
-    // claw.update(controllerData[SHOULDER_CHANNEL], controllerData[ELBOW_CHANNEL], controllerData[WRIST_CHANNEL]);
+    car.moveWithControllerData(controllerData);
+    telescope.update(controllerData[TELE_VERT_CHANNEL], controllerData[TELE_HORT_CHANNEL]);
+    claw.update(controllerData[SHOULDER_CHANNEL], controllerData[ELBOW_CHANNEL], controllerData[WRIST_CHANNEL]);
 }

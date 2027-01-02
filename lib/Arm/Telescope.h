@@ -11,19 +11,20 @@ struct Orientation{
 
 #define HORT_MAX 7000
 #define HORT_MIN 0
-#define VERT_MAX 4200
-#define VERT_MIN 0
+//#define VERT_MAX 1000
+//#define VERT_MIN 0
 
 class Telescope{
     private:
         ServoJoint* servos;
         int numOfServos;
-        uint32_t lastHort, lastVert;
-        uint32_t horizontalPosition, verticalPosition;
-        inline bool inRange(uint32_t pos, uint32_t MIN, uint32_t MAX) {return pos >= MIN && pos <= MAX;}
+        int32_t lastHort, lastVert;
+        int32_t horizontalPosition, verticalPosition;
+        inline bool inRange(int32_t pos, int32_t MIN, int32_t MAX) {return pos >= MIN && pos <= MAX;}
     public:
         Telescope(ServoJoint*, int);
         bool init();
+        void stop();
         void init_test();
         void update(float verticalChannel, float horizontalChannel);
         void moveVertical(Motion up);
